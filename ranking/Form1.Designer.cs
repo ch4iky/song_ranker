@@ -37,6 +37,7 @@ namespace ranking
             // 
             // btnImportList
             // 
+            this.btnImportList.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnImportList.Location = new System.Drawing.Point(53, 12);
             this.btnImportList.Name = "btnImportList";
             this.btnImportList.Size = new System.Drawing.Size(181, 75);
@@ -48,14 +49,16 @@ namespace ranking
             // lblStatus
             // 
             this.lblStatus.AutoSize = true;
-            this.lblStatus.Location = new System.Drawing.Point(406, 41);
+            this.lblStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStatus.Location = new System.Drawing.Point(393, 31);
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(48, 17);
+            this.lblStatus.Size = new System.Drawing.Size(79, 29);
             this.lblStatus.TabIndex = 5;
             this.lblStatus.Text = "Status";
             // 
             // btnRank
             // 
+            this.btnRank.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRank.Location = new System.Drawing.Point(605, 12);
             this.btnRank.Name = "btnRank";
             this.btnRank.Size = new System.Drawing.Size(185, 75);
@@ -69,11 +72,12 @@ namespace ranking
             this.lstRanking.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.lstRanking.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lstRanking.FormattingEnabled = true;
-            this.lstRanking.ItemHeight = 16;
+            this.lstRanking.ItemHeight = 25;
             this.lstRanking.Location = new System.Drawing.Point(221, 128);
             this.lstRanking.Name = "lstRanking";
-            this.lstRanking.Size = new System.Drawing.Size(409, 276);
+            this.lstRanking.Size = new System.Drawing.Size(409, 254);
             this.lstRanking.TabIndex = 7;
             // 
             // Form1
