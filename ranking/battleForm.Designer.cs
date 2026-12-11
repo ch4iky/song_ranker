@@ -35,6 +35,7 @@ namespace ranking
             this.lblVs = new System.Windows.Forms.Label();
             this.lblcancel = new System.Windows.Forms.Label();
             this.lblProgress = new System.Windows.Forms.Label();
+            this.Progbar_status = new ReaLTaiizor.Controls.MetroProgressBar();
             this.SuspendLayout();
             // 
             // btnSongA
@@ -101,11 +102,35 @@ namespace ranking
             this.lblProgress.TabIndex = 5;
             this.lblProgress.Text = "Progress";
             // 
+            // Progbar_status
+            // 
+            this.Progbar_status.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(238)))), ((int)(((byte)(238)))));
+            this.Progbar_status.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(238)))), ((int)(((byte)(238)))));
+            this.Progbar_status.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(238)))), ((int)(((byte)(238)))));
+            this.Progbar_status.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(238)))), ((int)(((byte)(238)))));
+            this.Progbar_status.DisabledProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(65)))), ((int)(((byte)(177)))), ((int)(((byte)(225)))));
+            this.Progbar_status.Location = new System.Drawing.Point(150, 88);
+            this.Progbar_status.Maximum = 100;
+            this.Progbar_status.MetroStyleManager = null;
+            this.Progbar_status.Minimum = 0;
+            this.Progbar_status.Name = "Progbar_status";
+            this.Progbar_status.Orientation = ReaLTaiizor.Enum.Metro.ProgressOrientation.Horizontal;
+            this.Progbar_status.ProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(177)))), ((int)(((byte)(225)))));
+            this.Progbar_status.Size = new System.Drawing.Size(216, 29);
+            this.Progbar_status.Style = ReaLTaiizor.Enum.Metro.Style.Light;
+            this.Progbar_status.TabIndex = 11;
+            this.Progbar_status.Text = "metroProgressBar1";
+            this.Progbar_status.ThemeAuthor = "Taiizor";
+            this.Progbar_status.ThemeName = "MetroLite";
+            this.Progbar_status.Value = 20;
+            // 
             // battleForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.Progbar_status);
             this.Controls.Add(this.lblProgress);
             this.Controls.Add(this.lblcancel);
             this.Controls.Add(this.lblVs);
@@ -114,6 +139,7 @@ namespace ranking
             this.Controls.Add(this.btnSongA);
             this.Name = "battleForm";
             this.Text = "battleForm";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.battleForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -128,5 +154,6 @@ namespace ranking
         private System.Windows.Forms.Label lblVs;
         private System.Windows.Forms.Label lblcancel;
         private System.Windows.Forms.Label lblProgress;
+        private ReaLTaiizor.Controls.MetroProgressBar Progbar_status;
     }
 }

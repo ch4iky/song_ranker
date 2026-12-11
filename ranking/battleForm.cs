@@ -12,44 +12,81 @@ namespace ranking
 {
     public partial class battleForm : Form
     {
-        private readonly Song _a, _b;
-        private readonly int _battleNumber;
-        private readonly Func<int> _getRemaining;
-        private TaskCompletionSource<Song> _tcs = new TaskCompletionSource<Song>();
 
-        public battleForm(Song a, Song b, int battleNumber, Func<int> getRemaining)
+        private int _maxBattles;
+        private Func<int> _getRemaining;
+
+        private Song _a, _b;
+        private TaskCompletionSource<Song> _tcs; //= new TaskCompletionSource<Song>();
+
+        public battleForm()//)Song a, Song b, int battleNumber, Func<int> getRemaining,int maxBattles)
         {
             InitializeComponent();
+            FormClosing += (s, e) =>
+            {
+                if (_tcs != null)
+                    _tcs.TrySetResult(null);
+            };
 
+           // int percent = (int)Math.Ceiling(_battleNumber * 100.0 / _maxBattles);
+
+         //  Progbar_status.Value = percent;
+        }
+        public void Configure(int maxBattles, Func<int> getRemaining)
+        {
+            _maxBattles = maxBattles;
+            _getRemaining = getRemaining;
+        }
+        public Task<Song> NextBattleAsync(Song a, Song b, int battleNumber)
+        {
             _a = a;
             _b = b;
-            _battleNumber = battleNumber;
-            _getRemaining = getRemaining;
+            _tcs = new TaskCompletionSource<Song>();
 
             btnSongA.Text = a.Title + "\n" + a.Artist;
             btnSongB.Text = b.Title + "\n" + b.Artist;
-            lblProgress.Text = "Battle #" + _battleNumber + " , " + _getRemaining() + " left";
+            btnSongA.Enabled = true;
+            btnSongB.Enabled = true;
+            int remaining = _getRemaining();
 
-            FormClosing += (s, e) => _tcs.TrySetResult(null);
+            lblProgress.Text = "Battle #" + battleNumber + " , " + _getRemaining() + " left";
+           
+            if (Progbar_status != null && _maxBattles > 0)
+            {
+                int completed = _maxBattles - remaining;
+                int percent = (int)Math.Ceiling(completed * 100.0 / _maxBattles);
+                if (percent < 0) percent = 0;
+                if (percent > 100) percent = 100;
+                Progbar_status.Value = percent;
+            }
+
+            return _tcs.Task;
         }
 
         private void battleForm_Load(object sender, EventArgs e)
         {
+        
         }
 
         private void btnSongA_Click(object sender, EventArgs e)
         {
-            Pick(_a);
+            // Disable instantly so double-clicks don't register
+            btnSongA.Enabled = false;
+            btnSongB.Enabled = false;
+            _tcs.TrySetResult(_a);   // just resolve, don't close
         }
 
         private void btnSongB_Click(object sender, EventArgs e)
         {
-            Pick(_b);
+            btnSongA.Enabled = false;
+            btnSongB.Enabled = false;
+            _tcs.TrySetResult(_b);
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            Cancel();
+            _tcs.TrySetResult(null);  // null = cancel
+            Close();
         }
 
         private void Pick(Song winner)

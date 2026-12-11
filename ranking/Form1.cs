@@ -13,6 +13,8 @@ namespace ranking
         private List<Song> songs = new List<Song>();
         private InteractiveRanker? rankerRef;
 
+
+
         public Form1()
         {
             InitializeComponent();
@@ -97,24 +99,38 @@ namespace ranking
             btnImportList.Enabled = false;
             lstRanking.Items.Clear();
 
+            // 1. Create the ONE battle form for this session
+            var battle = new battleForm();
+
+            // 2. Build the ranker. Each AskUser call re-uses `battle`.
             var ranker = new InteractiveRanker(songs.Count, async (a, b) =>
             {
-                using var battle = new battleForm(
+                // Update the form for the new battle and await the click
+                var winner = await battle.NextBattleAsync(
                     a, b,
-                    battleNumber: rankerRef!.BattlesAsked + 1,     // FIX: comma + typo
-                    getRemaining: () => rankerRef!.BattlesRemaining);
+                    rankerRef!.BattlesAsked + 1);
 
-                var winner = await battle.ShowAndWaitAsync();
                 if (winner == null)
                     throw new OperationCanceledException();
 
                 lblStatus.Text =
                     $"Battle {rankerRef!.BattlesAsked} done — " +
                     $"~{rankerRef!.BattlesRemaining} left";
+
                 return winner;
             });
 
             rankerRef = ranker;
+
+            // 3. Configure the form with live state
+            battle.Configure(ranker.MaxBattles, () => ranker.BattlesRemaining);
+
+            // 4. Show the form ONCE. We use Show() so it's non-blocking,
+            //    but we await a "closed" event so we know when the user
+            //    cancelled or the session ended.
+            var closedTcs = new TaskCompletionSource<bool>();
+            battle.FormClosed += (s, args) => closedTcs.TrySetResult(true);
+            battle.Show();
 
             try
             {
@@ -125,7 +141,7 @@ namespace ranking
 
                 lblStatus.Text = $"Done — {ranker.BattlesAsked} battles.";
             }
-            catch (OperationCanceledException)                     // FIX: handle cancel
+            catch (OperationCanceledException)
             {
                 lblStatus.Text = "Ranking cancelled.";
             }
@@ -137,17 +153,25 @@ namespace ranking
             }
             finally
             {
+                // 5. Close the battle form once (if it's still open)
+                if (!battle.IsDisposed)
+                    battle.Close();
+
                 btnRank.Enabled = true;
                 btnImportList.Enabled = true;
             }
         }
-
         private void Form1_Load(object sender, EventArgs e)
         {
             lstRanking.Visible = false;
             btnRank.Visible = false;
             lblStatus.Visible = false;
 
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            
         }
     }   // ← Form1 closes here
 
