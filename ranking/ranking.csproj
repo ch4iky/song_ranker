@@ -54,6 +54,12 @@
     <Compile Include="battleForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="battlesFrom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="battlesFrom.Designer.cs">
+      <DependentUpon>battlesFrom.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -65,6 +71,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="battleForm.resx">
       <DependentUpon>battleForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="battlesFrom.resx">
+      <DependentUpon>battlesFrom.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>

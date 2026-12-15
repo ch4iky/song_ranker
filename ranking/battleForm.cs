@@ -21,12 +21,12 @@ namespace ranking
         private Song _a, _b;
 
         // --- Colors ---
-        private static readonly Color BackColorLightBlue = Color.FromArgb(180, 220, 255);
-        private static readonly Color ButtonWhite = Color.White;
-        private static readonly Color ButtonBlue = Color.FromArgb(30, 110, 200);
-        private static readonly Color LabelBlue = Color.FromArgb(30, 110, 200);
-        private static readonly Color LabelWhite = Color.White;
-        private static readonly Color Lilac = Color.FromArgb(180, 140, 220);
+        private static readonly Color BackColorLightBlue = Color.Azure;
+        private static readonly Color ButtonWhite = Color.Lavender;
+        private static readonly Color ButtonBlue = Color.LightSkyBlue;
+        private static readonly Color LabelBlue = Color.Lavender;
+        private static readonly Color LabelWhite = Color.Silver;
+        private static readonly Color Lilac = Color.Lavender;
 
         public battleForm()
         {

@@ -115,7 +115,7 @@ namespace ranking
             lstRanking.Items.Clear();
 
             // 1. Create the ONE battle form for this session
-            var battle = new battleForm();
+            var battle = new battlesFrom();
 
             // 2. Build the ranker. Each AskUser call re-uses `battle`.
             var ranker = new InteractiveRanker(songs.Count, async (a, b) =>
