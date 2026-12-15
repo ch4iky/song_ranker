@@ -39,7 +39,7 @@ namespace ranking
             _tcs = new TaskCompletionSource<Song>();
 
             int remaining = _getRemaining();
-            lblProgress.Text = "Battle #" + battleNumber + "  •  ~" + remaining + " left";
+            lblProgress.Text = battleNumber.ToString();// "Battle #" + battleNumber + " • " + remaining + " left";
 
             btnSongA.Text = a.Title + "\n" + a.Artist;
             btnSongB.Text = b.Title + "\n" + b.Artist;
@@ -79,6 +79,12 @@ namespace ranking
             _tcs?.TrySetResult(null);
             Close();
         }
+
+        private void lblProgress_Click(object sender, EventArgs e)
+        {
+
+        }
+
         private void battlesFrom_Load(object sender, EventArgs e)
         {
         }

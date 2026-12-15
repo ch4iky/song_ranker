@@ -39,17 +39,22 @@ namespace ranking
             // lblProgress
             // 
             this.lblProgress.AutoSize = true;
-            this.lblProgress.Location = new System.Drawing.Point(79, 79);
+            this.lblProgress.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblProgress.ForeColor = System.Drawing.SystemColors.ControlDark;
+            this.lblProgress.Location = new System.Drawing.Point(395, 222);
             this.lblProgress.Name = "lblProgress";
-            this.lblProgress.Size = new System.Drawing.Size(46, 17);
+            this.lblProgress.Size = new System.Drawing.Size(65, 28);
             this.lblProgress.TabIndex = 0;
             this.lblProgress.Text = "label1";
+            this.lblProgress.Click += new System.EventHandler(this.lblProgress_Click);
             // 
             // btnSongA
             // 
-            this.btnSongA.Location = new System.Drawing.Point(82, 197);
+            this.btnSongA.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSongA.ForeColor = System.Drawing.SystemColors.ControlDark;
+            this.btnSongA.Location = new System.Drawing.Point(51, 111);
             this.btnSongA.Name = "btnSongA";
-            this.btnSongA.Size = new System.Drawing.Size(75, 23);
+            this.btnSongA.Size = new System.Drawing.Size(250, 250);
             this.btnSongA.TabIndex = 1;
             this.btnSongA.Text = "button1";
             this.btnSongA.UseVisualStyleBackColor = true;
@@ -57,9 +62,11 @@ namespace ranking
             // 
             // btnSongB
             // 
-            this.btnSongB.Location = new System.Drawing.Point(49, 247);
+            this.btnSongB.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSongB.ForeColor = System.Drawing.SystemColors.ControlDark;
+            this.btnSongB.Location = new System.Drawing.Point(568, 111);
             this.btnSongB.Name = "btnSongB";
-            this.btnSongB.Size = new System.Drawing.Size(75, 23);
+            this.btnSongB.Size = new System.Drawing.Size(250, 250);
             this.btnSongB.TabIndex = 2;
             this.btnSongB.Text = "button2";
             this.btnSongB.UseVisualStyleBackColor = true;
@@ -67,9 +74,11 @@ namespace ranking
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(48, 309);
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancel.ForeColor = System.Drawing.SystemColors.ControlDark;
+            this.btnCancel.Location = new System.Drawing.Point(723, 433);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(75, 23);
+            this.btnCancel.Size = new System.Drawing.Size(96, 41);
             this.btnCancel.TabIndex = 3;
             this.btnCancel.Text = "button3";
             this.btnCancel.UseVisualStyleBackColor = true;
@@ -77,16 +86,17 @@ namespace ranking
             // 
             // Progbar_status
             // 
-            this.Progbar_status.Location = new System.Drawing.Point(56, 366);
+            this.Progbar_status.Location = new System.Drawing.Point(51, 12);
             this.Progbar_status.Name = "Progbar_status";
-            this.Progbar_status.Size = new System.Drawing.Size(100, 23);
+            this.Progbar_status.Size = new System.Drawing.Size(767, 25);
             this.Progbar_status.TabIndex = 4;
             // 
             // battlesFrom
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.BackColor = System.Drawing.Color.Lavender;
+            this.ClientSize = new System.Drawing.Size(852, 486);
             this.Controls.Add(this.Progbar_status);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSongB);
