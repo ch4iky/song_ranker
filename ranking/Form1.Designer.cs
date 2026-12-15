@@ -29,10 +29,16 @@ namespace ranking
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.btnImportList = new System.Windows.Forms.Button();
             this.lblStatus = new System.Windows.Forms.Label();
             this.btnRank = new System.Windows.Forms.Button();
             this.lstRanking = new System.Windows.Forms.ListBox();
+            this.picboxstar1 = new System.Windows.Forms.PictureBox();
+            this.picboxstar2 = new System.Windows.Forms.PictureBox();
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.picboxstar1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picboxstar2)).BeginInit();
             this.SuspendLayout();
             // 
             // btnImportList
@@ -85,6 +91,31 @@ namespace ranking
             this.lstRanking.Size = new System.Drawing.Size(409, 228);
             this.lstRanking.TabIndex = 7;
             // 
+            // picboxstar1
+            // 
+            this.picboxstar1.BackColor = System.Drawing.Color.Azure;
+            this.picboxstar1.Location = new System.Drawing.Point(12, 277);
+            this.picboxstar1.Name = "picboxstar1";
+            this.picboxstar1.Size = new System.Drawing.Size(200, 200);
+            this.picboxstar1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.picboxstar1.TabIndex = 8;
+            this.picboxstar1.TabStop = false;
+            // 
+            // picboxstar2
+            // 
+            this.picboxstar2.Location = new System.Drawing.Point(684, 118);
+            this.picboxstar2.Name = "picboxstar2";
+            this.picboxstar2.Size = new System.Drawing.Size(250, 250);
+            this.picboxstar2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.picboxstar2.TabIndex = 9;
+            this.picboxstar2.TabStop = false;
+            // 
+            // timer1
+            // 
+            this.timer1.Enabled = true;
+            this.timer1.Interval = 16;
+            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -92,6 +123,8 @@ namespace ranking
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.Azure;
             this.ClientSize = new System.Drawing.Size(896, 489);
+            this.Controls.Add(this.picboxstar2);
+            this.Controls.Add(this.picboxstar1);
             this.Controls.Add(this.lstRanking);
             this.Controls.Add(this.btnRank);
             this.Controls.Add(this.lblStatus);
@@ -99,6 +132,8 @@ namespace ranking
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.picboxstar1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picboxstar2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -109,6 +144,9 @@ namespace ranking
         private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.Button btnRank;
         private System.Windows.Forms.ListBox lstRanking;
+        private System.Windows.Forms.PictureBox picboxstar1;
+        private System.Windows.Forms.PictureBox picboxstar2;
+        private System.Windows.Forms.Timer timer1;
     }
 }
 

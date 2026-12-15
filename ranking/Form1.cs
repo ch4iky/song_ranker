@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 
 namespace ranking
 {
@@ -13,12 +15,25 @@ namespace ranking
         private List<Song> songs = new List<Song>();
         private InteractiveRanker? rankerRef;
 
+        private Image _imageToSpin;
+        private float _angle = 0f;
+
 
 
         public Form1()
         {
             InitializeComponent();
+            this.DoubleBuffered = true;
+            _imageToSpin = Properties.Resources.blue_star;
+
+            timer1.Interval = 16; // ~60 FPS
+            timer1.Tick += timer1_Tick;
+           picboxstar1.Paint +=picboxstar1_Paint;
+            picboxstar2.Paint += picboxstar1_Paint;
+            timer1.Start();
         }
+
+
 
         // ---------- Import ----------
 
@@ -167,15 +182,50 @@ namespace ranking
             btnRank.Visible = false;
             lblStatus.Visible = false;
 
+
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
             
         }
-    }   // ← Form1 closes here
 
-    // ---------- Song (moved OUT of Form1) ----------
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            _angle += 2f;
+            if (_angle >= 360f) _angle = 0f;
+
+            // Trigger the PictureBox to redraw
+            picboxstar1.Invalidate();
+            picboxstar2.Invalidate();
+
+        }
+
+        private void picboxstar1_Paint(object sender, PaintEventArgs e)
+        {
+            DrawRotate(e.Graphics, picboxstar1, _imageToSpin,_angle);
+        }
+        private void picboxstar2_Paint(object sender, PaintEventArgs e)
+        {
+            DrawRotate(e.Graphics, picboxstar2, _imageToSpin, _angle);
+        }
+
+        private void DrawRotate (Graphics g, PictureBox box, Image img, float angle)
+        {
+            if (img == null) return;
+
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+
+            // Move origin to center, rotate, and move back
+            g.TranslateTransform(box.Width / 2f, box.Height / 2f);
+            g.RotateTransform(angle);
+            g.TranslateTransform(-box.Width / 2f, -box.Height / 2f);
+
+            g.DrawImage(img, new Rectangle(0, 0, box.Width, box.Height));
+        }
+    } 
+
+    // ---------- Song ----------
 
     public class Song
     {
@@ -185,7 +235,7 @@ namespace ranking
         public override string ToString() => $"{Title} - {Artist}";
     }
 
-    // ---------- MergeSort (sibling of Form1) ----------
+    // ---------- MergeSort ----------
 
     public static class MergeSort
     {
@@ -219,4 +269,4 @@ namespace ranking
             return result;
         }
     }
-}   // ← namespace closes here
+}   
